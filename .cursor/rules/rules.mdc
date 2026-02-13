@@ -1,0 +1,48 @@
+# MediIntel Cursor Rules
+
+## Project Overview
+MediIntel is an AI-powered **medical pre-screening & diagnostic assistant** built on the **MERN stack** with supporting Python ML services.  
+It analyzes patient-reported symptoms, EMR history, and visual cues (facial expressions, scans, etc.) to provide doctors with actionable insights.
+
+## Tech Stack
+- **Frontend:** React (JavaScript, TailwindCSS, shadcn/ui, Recharts, Axios)
+- **Backend:** Node.js (Express, Mongoose, JavaScript)
+- **Database:** MongoDB, Redis (for cache/session management)
+- **ML Services:** FastAPI (Python) with NLP & Vision models
+- **DevOps:** Docker, Docker Compose, GitHub Actions, optional Kubernetes
+
+## Coding Guidelines
+- Use **JavaScript (ES6+)** everywhere.
+- **React frontend**:
+  - Functional components with hooks (no class components).
+  - State management via Context API or Redux Toolkit.
+  - UI with TailwindCSS and shadcn/ui.
+  - Use Axios for API calls.
+- **Express backend**:
+  - Modular structure with routes, controllers, services.
+  - Use **Mongoose** for schema + validation.
+  - APIs must be RESTful, versioned (`/api/v1/...`).
+  - Swagger/OpenAPI docs at `/api-docs`.
+- **ML microservices**:
+  - Standalone FastAPI apps for NLP and Vision.
+  - Expose `/analyze` endpoints.
+- Testing:
+  - **Jest** for React + Node.
+  - **Pytest** for ML services.
+- Security:
+  - Always load configs from **environment variables**.
+  - JWT for authentication.
+
+## Repository Structure
+- `frontend/` → React app
+- `backend/` → Express API
+- `ml-services/` → Python FastAPI microservices
+- `database/` → Seed scripts, configs
+- `devops/` → Dockerfiles, CI/CD pipelines, k8s manifests
+
+## Developer Workflow
+1. Frontend runs at `http://localhost:3000`
+2. Backend runs at `http://localhost:5000/api/v1`
+3. NLP service runs at `http://localhost:8001`
+4. Vision service runs at `http://localhost:8002`
+5. Use `docker-compose up` for unified dev environment

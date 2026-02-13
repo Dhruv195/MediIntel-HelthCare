@@ -1,0 +1,43 @@
+{
+  "name": "mediintel",
+  "version": "1.0.0",
+  "description": "MediIntel - AI-Powered Medical Pre-Screening & Diagnostic Assistant",
+  "main": "index.js",
+  "scripts": {
+    "start": "docker-compose up",
+    "build": "docker-compose build",
+    "dev": "docker-compose up --build",
+    "stop": "docker-compose down",
+    "clean": "docker-compose down -v --rmi all",
+    "logs": "docker-compose logs -f",
+    "hybrid": "docker-compose -f docker-compose-ai.yml up -d --build",
+    "hybrid-stop": "docker-compose -f docker-compose-ai.yml down",
+    "frontend": "cd frontend && npm start",
+    "backend": "cd backend && npm run dev",
+    "nlp": "cd ai-services/nlp-service && uvicorn app.main:app --reload --port 8001",
+    "vision": "cd ai-services/vision-service && uvicorn app.main:app --reload --port 8002"
+  },
+  "keywords": [
+    "medical",
+    "ai",
+    "healthcare",
+    "diagnostics",
+    "pre-screening",
+    "nlp",
+    "computer-vision",
+    "react",
+    "express",
+    "fastapi",
+    "mongodb"
+  ],
+  "author": "MediIntel Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mediintel/mediintel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mediintel/mediintel/issues"
+  },
+  "homepage": "https://github.com/mediintel/mediintel#readme"
+}

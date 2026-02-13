@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 font-medical;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Custom button styles */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
+  
+  .btn-outline {
+    @apply border border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .btn-outline-danger {
+    @apply border border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+  
+  .btn-sm {
+    @apply py-1 px-3 text-sm;
+  }
+  
+  .btn-lg {
+    @apply py-3 px-6 text-lg;
+  }
+
+  /* Modal positioning utilities */
+  .modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 1rem !important;
+    margin: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
+  .modal-content {
+    max-height: 90vh !important;
+    max-width: 95vw !important;
+    overflow: hidden !important;
+    position: relative !important;
+    margin: auto !important;
+  }
+
+  /* Ensure modals are always visible */
+  body.modal-open {
+    overflow: hidden !important;
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Modal-specific overrides for content width */
+  .modal-symptom-analyzer {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .modal-symptom-analyzer > * {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  /* Ensure proper modal content sizing */
+  #modal-root .max-w-4xl {
+    max-width: none !important;
+    width: 100% !important;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .card-medical {
+    @apply bg-white rounded-lg shadow-medical border border-gray-200 p-6;
+  }
+  
+  /* Enhanced Form styles */
+  .form-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 placeholder-gray-400;
+  }
+  
+  .form-input:hover {
+    @apply border-gray-400 shadow-md;
+  }
+  
+  .form-input:focus {
+    @apply transform scale-[1.02] shadow-lg;
+  }
+  
+  .form-label {
+    @apply block text-sm font-semibold text-gray-700 mb-2;
+  }
+  
+  .form-error {
+    @apply text-red-600 text-sm mt-2 flex items-center;
+  }
+  
+  /* Auth specific styles */
+  .auth-card {
+    @apply bg-white rounded-2xl shadow-2xl border-0 p-8 backdrop-blur-sm;
+  }
+  
+  .auth-input {
+    @apply form-input border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-primary-500 text-base;
+  }
+  
+  .auth-button {
+    @apply w-full py-3 px-6 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-500 focus:ring-opacity-50;
+  }
+  
+  .google-button {
+    @apply w-full flex justify-center items-center px-4 py-3 border-2 border-gray-200 rounded-xl shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 hover:shadow-md transform hover:scale-[1.02] transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-25;
+  }
+  
+  /* Medical severity indicators */
+  .severity-low {
+    @apply bg-green-100 text-green-800 border-green-200;
+  }
+  
+  .severity-medium {
+    @apply bg-yellow-100 text-yellow-800 border-yellow-200;
+  }
+  
+  .severity-high {
+    @apply bg-red-100 text-red-800 border-red-200;
+  }
+  
+  .severity-critical {
+    @apply bg-red-200 text-red-900 border-red-300;
+  }
+  
+  /* Medical status indicators */
+  .status-scheduled {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .status-confirmed {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-completed {
+    @apply bg-gray-100 text-gray-800;
+  }
+  
+  .status-cancelled {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  /* Loading animation */
+  .loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600;
+  }
+  
+  /* Medical dashboard grid */
+  .dashboard-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+  
+  .dashboard-stat {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white p-6 rounded-lg shadow-medical;
+  }
+  
+  /* Medical navigation */
+  .nav-link {
+    @apply flex items-center px-4 py-2 text-gray-700 hover:bg-primary-50 hover:text-primary-700 rounded-lg transition-colors duration-200;
+  }
+  
+  .nav-link.active {
+    @apply bg-primary-100 text-primary-700;
+  }
+  
+  /* Medical table */
+  .medical-table {
+    @apply min-w-full divide-y divide-gray-200 bg-white shadow-sm rounded-lg overflow-hidden;
+  }
+  
+  .medical-table th {
+    @apply px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+  }
+  
+  .medical-table td {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+  }
+  
+  /* Responsive utilities */
+  .container-medical {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Animation utilities */
+  .fade-in {
+    @apply animate-fade-in;
+  }
+  
+  .slide-up {
+    @apply animate-slide-up;
+  }
+  
+  /* Medical form layouts */
+  .form-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+  
+  .form-grid-full {
+    @apply md:col-span-2;
+  }
+  
+  /* Medical icons and indicators */
+  .icon-medical {
+    @apply h-5 w-5 text-primary-600;
+  }
+  
+  .icon-status {
+    @apply h-4 w-4 mr-2;
+  }
+  
+  /* Medical alerts */
+  .alert-info {
+    @apply bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg;
+  }
+  
+  .alert-warning {
+    @apply bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-3 rounded-lg;
+  }
+  
+  .alert-error {
+    @apply bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg;
+  }
+  
+  .alert-success {
+    @apply bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(156 163 175) transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(156 163 175);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(107 114 128);
+  }
+}
